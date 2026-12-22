@@ -104,10 +104,16 @@ LFM3 は返答の前に `<think>` で考えます。temperature 0 で 6 種の�
 
 ## 注意
 
-- 非公式です。Liquid AI とも llama.cpp とも関係ありません。
+- 非公式です。Liquid AI・z-lab・Inco AI・llama.cpp のいずれとも関係ありません。
 - モデルの重みは含みません。`scripts/download.py` が Hugging Face から取得します。モデルは **LFM Open License v1.0** です。使う前に読み、条件（商用利用の年商の上限など）に従ってください。
 - 動作を確認した GPU は RTX 3070 Ti Laptop だけです。
 - llama.cpp（MIT License）の `gguf` パッケージを依存として使っています。モデルの組み立ては llama.cpp の LFM3・DFlash2 の実装を読んで書きました（コードの写しはありません）。詳しくは `NOTICE.md`。
+
+## 出典
+
+- **DFlash / DFlash 2**（方式の開発元：z-lab / Inco AI）：[論文](https://arxiv.org/abs/2602.06036)、[DFlash 2 の紹介記事](https://inco.ai/blog/dflash2/)、[z-lab/dflash](https://github.com/z-lab/dflash)
+- **LFM3-DFlash2**（LFM3 用の drafter、Liquid AI）：[紹介記事](https://www.liquid.ai/blog/lfm3-dflash2)、[LiquidAI/LFM3-1.7B-DFlash2](https://huggingface.co/LiquidAI/LFM3-1.7B-DFlash2)
+- **lfm3-metal**（draft tree で検証する Apple silicon 用エンジン、Liquid AI）：[Liquid4All/lfm3-metal](https://github.com/Liquid4All/lfm3-metal)
 
 ## ライセンス
 
@@ -139,4 +145,6 @@ The first run builds the kernels, which takes 3–4 minutes. See the Japanese se
 
 Thinking loops: at temperature 0, 2 of the 6 test prompts never closed `<think>` within 4,096 tokens. The model kept re-checking its work rather than repeating text verbatim. With `think_budget=1024`, the engine inserts `\n</think>\n\n` after 1,024 thinking tokens, and all 6 prompts then produced complete answers. With the recommended settings (temperature 0.1, top_k 50, repetition_penalty 1.1), the thinking ended in all 18 runs (3 seeds x 6 prompts).
 
-The model weights are not included. They are under the **LFM Open License v1.0**; read it before use. This project is not affiliated with Liquid AI or llama.cpp. The code is under the MIT License; see `NOTICE.md` for third-party notes.
+Credits: DFlash and DFlash 2 were developed by z-lab / Inco AI ([paper](https://arxiv.org/abs/2602.06036), [DFlash 2 blog post](https://inco.ai/blog/dflash2/), [code](https://github.com/z-lab/dflash)). LFM3-DFlash2, the drafter for LFM3, and [lfm3-metal](https://github.com/Liquid4All/lfm3-metal), the engine that verifies draft trees, are by Liquid AI.
+
+The model weights are not included. They are under the **LFM Open License v1.0**; read it before use. This project is not affiliated with Liquid AI, z-lab, Inco AI or llama.cpp. The code is under the MIT License; see `NOTICE.md` for third-party notes.

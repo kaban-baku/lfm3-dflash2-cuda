@@ -1,7 +1,7 @@
 # NOTICE
 
 ## This project
-MIT License (see `LICENSE`). Unofficial; not affiliated with or endorsed by Liquid AI or the llama.cpp project.
+MIT License (see `LICENSE`). Unofficial; not affiliated with or endorsed by Liquid AI, z-lab, Inco AI or the llama.cpp project.
 
 ## Model weights (not included)
 LFM3-1.7B, LFM3-1.7B-GGUF and LFM3-1.7B-DFlash2 are published by Liquid AI under the **LFM Open License v1.0**.
@@ -16,6 +16,14 @@ This repository contains no weights; `scripts/download.py` fetches them from Hug
   the ggml authors). The Python and CUDA code here is newly written; no llama.cpp source code is copied.
 - The Q4_0 dequantization follows the ggml Q4_0 block format (32 weights, one FP16 scale).
 - Speed and accuracy were compared against llama.cpp's `llama-server` / `llama-perplexity` (build b13591).
+
+## DFlash / DFlash 2
+The drafting method was developed by z-lab / Inco AI:
+- "DFlash: Block Diffusion for Flash Speculative Decoding", https://arxiv.org/abs/2602.06036
+- "DFlash 2: Keep Drafting Parallel", Inco AI, 2026, https://inco.ai/blog/dflash2/
+- Reference code: https://github.com/z-lab/dflash (not used or bundled here)
+
+LFM3-DFlash2, the drafter this engine runs, is Liquid AI's DFlash 2 drafter for LFM3.
 
 ## lfm3-metal
 The draft-tree ("Tree DFlash2") decoding follows the approach described for the Mac-only lfm3-metal engine.
