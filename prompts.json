@@ -1,0 +1,8 @@
+{
+ "math": "A store sells pencils at 3 for $1.20 and notebooks at $2.75 each. Mia buys 12 pencils and 4 notebooks and pays with a $20 bill. How much change does she get? Show your steps.",
+ "code": "Write a Python function that returns the longest palindromic substring of a string, with a short docstring and two test cases.",
+ "chat": "I have three days in Kyoto in late autumn. Suggest a relaxed itinerary that avoids the biggest crowds.",
+ "json": "Extract the people, places and dates from this text as JSON with keys people, places, dates: 'On 3 March 2025, Aiko met Ben in Osaka, and they flew to Sapporo on 9 March.'",
+ "ja_explain": "投機的デコードとは何かを、中学生にも分かるように日本語で 300 字程度で説明してください。",
+ "ja_mail": "取引先に納期が 1 週間遅れることを謝る、丁寧な日本語のメールを書いてください。"
+}

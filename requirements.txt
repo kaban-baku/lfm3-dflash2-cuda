@@ -1,0 +1,8 @@
+# install torch first:  pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+numpy
+safetensors
+tokenizers
+jinja2
+gguf
+huggingface_hub
+psutil

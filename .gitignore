@@ -1,0 +1,8 @@
+models/
+build/
+lfm3tree/build/
+__pycache__/
+*.pyc
+.venv/
+*.gguf
+*.safetensors
